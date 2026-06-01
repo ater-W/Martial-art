@@ -1,0 +1,80 @@
+<svg width="600" height="800" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg">
+    <!-- 背景 -->
+    <rect width="600" height="800" fill="none"/>
+    
+    <!-- 头部 -->
+    <circle cx="300" cy="150" r="80" fill="#f8d7b3"/>
+    
+    <!-- 头发 -->
+    <path d="M300,70 C250,70 220,100 220,150 C220,200 260,230 300,230 C340,230 380,200 380,150 C380,100 350,70 300,70 Z" fill="#1a1a1a"/>
+    <path d="M220,150 L190,180 L220,230 Z" fill="#1a1a1a"/>
+    <path d="M380,150 L410,180 L380,230 Z" fill="#1a1a1a"/>
+    
+    <!-- 眼睛 -->
+    <ellipse cx="275" cy="140" rx="10" ry="15" fill="#333"/>
+    <ellipse cx="325" cy="140" rx="10" ry="15" fill="#333"/>
+    <circle cx="278" cy="137" r="4" fill="white"/>
+    <circle cx="328" cy="137" r="4" fill="white"/>
+    
+    <!-- 眉毛 -->
+    <path d="M260,120 Q275,115 290,120" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+    <path d="M340,120 Q325,115 310,120" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+    
+    <!-- 嘴巴 -->
+    <path d="M280,170 Q300,180 320,170" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+    
+    <!-- 身体 - 上衣 -->
+    <!-- 右肩 -->
+    <path d="M370,250 C400,260 420,280 410,310 C400,340 370,350 370,350" fill="#67e8f9" stroke="#0891b2" stroke-width="2"/>
+    <!-- 左肩 -->
+    <path d="M230,250 C200,260 180,280 190,310 C200,340 230,350 230,350" fill="#67e8f9" stroke="#0891b2" stroke-width="2"/>
+    <!-- 右袖子 -->
+    <path d="M410,310 L450,380 L430,450 L370,450 Z" fill="#67e8f9" stroke="#0891b2" stroke-width="2"/>
+    <!-- 左袖子 -->
+    <path d="M190,310 L150,380 L170,450 L230,450 Z" fill="#67e8f9" stroke="#0891b2" stroke-width="2"/>
+    <!-- 上衣主体 -->
+    <path d="M230,350 L300,280 L370,350 L370,450 L230,450 Z" fill="#67e8f9" stroke="#0891b2" stroke-width="2"/>
+    <!-- 衣领 -->
+    <path d="M300,250 L320,280 L300,310 L280,280 Z" fill="white" stroke="#0891b2" stroke-width="1"/>
+    <path d="M300,250 L300,310" stroke="#0891b2" stroke-width="1"/>
+    
+    <!-- 装饰云纹 -->
+    <path d="M380,320 Q390,300 400,320 Q410,300 420,320" stroke="#0891b2" stroke-width="2" fill="none"/>
+    <path d="M220,320 Q210,300 200,320 Q190,300 180,320" stroke="#0891b2" stroke-width="2" fill="none"/>
+    <path d="M330,300 Q340,280 350,300" stroke="#0891b2" stroke-width="2" fill="none"/>
+    
+    <!-- 腰带 -->
+    <rect x="250" y="430" width="100" height="30" fill="#0369a1"/>
+    <path d="M350,445 C360,445 365,435 365,425 C365,415 355,410 345,410 L350,445 Z" fill="#0369a1"/>
+    
+    <!-- 裤子 -->
+    <!-- 右裤腿 -->
+    <path d="M350,450 L350,500 C360,550 370,650 370,700 L350,700 Z" fill="#67e8f9" stroke="#0891b2" stroke-width="2"/>
+    <!-- 左裤腿 -->
+    <path d="M250,450 L250,500 C240,550 230,650 230,700 L250,700 Z" fill="#67e8f9" stroke="#0891b2" stroke-width="2"/>
+    <!-- 裤裆 -->
+    <path d="M250,450 L300,480 L350,450" stroke="#0891b2" stroke-width="2" fill="none"/>
+    
+    <!-- 裤腿装饰 - 山水图案 -->
+    <path d="M270,500 Q280,510 290,500 Q300,510 310,500 Q320,510 330,500" stroke="#0891b2" stroke-width="2" fill="none"/>
+    <path d="M270,520 Q280,530 290,520 Q300,530 310,520 Q320,530 330,520" stroke="#0891b2" stroke-width="1" fill="none"/>
+    <path d="M270,540 Q280,550 290,540 Q300,550 310,540 Q320,550 330,540" stroke="#0891b2" stroke-width="1" fill="none"/>
+    
+    <!-- 袜子 -->
+    <rect x="340" y="700" width="20" height="60" fill="white"/>
+    <rect x="240" y="700" width="20" height="60" fill="white"/>
+    
+    <!-- 鞋子 -->
+    <ellipse cx="350" cy="770" rx="30" ry="15" fill="#1a1a1a"/>
+    <ellipse cx="250" cy="770" rx="30" ry="15" fill="#1a1a1a"/>
+    
+    <!-- 右手 -->
+    <ellipse cx="170" cy="430" rx="15" ry="25" fill="#f8d7b3"/>
+    <!-- 左手叉腰 -->
+    <ellipse cx="370" cy="340" rx="15" ry="25" fill="#f8d7b3"/>
+    <path d="M380,340 L400,320" stroke="#f8d7b3" stroke-width="15" stroke-linecap="round"/>
+    
+    <!-- 装饰花纹 -->
+    <path d="M300,400 Q320,380 340,400" stroke="#0891b2" stroke-width="2" fill="none"/>
+    <path d="M300,420 Q320,400 340,420" stroke="#0891b2" stroke-width="1" fill="none"/>
+</svg>

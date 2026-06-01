@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>武韵东盟 - 学习进度追踪</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/progress.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.19/libs/cn/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">武韵东盟</a>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">首页</a></li>
+                <li><a href="index.html#about">关于我们</a></li>
+                <li><a href="index.html#styles">武术流派</a></li>
+                <li><a href="index.html#ai-coach">AI教练</a></li>
+                <li><a href="index.html#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 进度追踪页面主体 -->
+    <section class="progress-page">
+        <div class="container">
+            <h1 class="page-title">学习进度追踪</h1>
+            
+            <!-- AI助教鼓励语 -->
+            <div class="ai-encouragement">
+                <div class="ai-avatar-container">
+                    <img src="images/guixiaolong.png" alt="桂小龙" class="ai-avatar">
+                </div>
+                <div class="encouragement-text">
+                    <h3>桂小龙</h3>
+                    <p>今日进度已更新，继续保持节奏！</p>
+                </div>
+            </div>
+
+            <!-- 顶部数据概览区 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">累计学习天数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">连续打卡天数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">1728</div>
+                        <div class="stat-label">总消耗卡路里</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-fist-raised"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">已掌握招式数量</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中间进度可视化区 -->
+            <div class="visualization-section">
+                <div class="viz-grid">
+                    <!-- 环形进度条 -->
+                    <div class="viz-card">
+                        <h3 class="viz-title">基础拳法完成进度</h3>
+                        <div class="progress-circle">
+                            <svg class="progress-svg" viewBox="0 0 100 100">
+                                <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="progress-bar" cx="50" cy="50" r="45" stroke-dasharray="282.74" stroke-dashoffset="70.69"></circle>
+                            </svg>
+                            <div class="progress-text">
+                                <span class="progress-percent">45%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 周学习热力日历 -->
+                    <div class="viz-card">
+                        <h3 class="viz-title">周学习热力图</h3>
+                        <div class="heatmap-calendar">
+                            <div class="heatmap-grid">
+                                <div class="heatmap-day level-0" title="5月25日 - 未学习"></div>
+                                <div class="heatmap-day level-1" title="5月26日 - 30分钟"></div>
+                                <div class="heatmap-day level-2" title="5月27日 - 60分钟"></div>
+                                <div class="heatmap-day level-3" title="5月28日 - 90分钟"></div>
+                                <div class="heatmap-day level-2" title="5月29日 - 60分钟"></div>
+                                <div class="heatmap-day level-3" title="5月30日 - 90分钟"></div>
+                                <div class="heatmap-day level-1" title="5月31日 - 30分钟"></div>
+                            </div>
+                            <div class="heatmap-legend">
+                                <span>少</span>
+                                <div class="legend-colors">
+                                    <div class="legend-color level-0"></div>
+                                    <div class="legend-color level-1"></div>
+                                    <div class="legend-color level-2"></div>
+                                    <div class="legend-color level-3"></div>
+                                </div>
+                                <span>多</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 折线图 -->
+                    <div class="viz-card full-width">
+                        <h3 class="viz-title">近7天学习数据</h3>
+                        <div class="chart-container">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部学习记录列表区 -->
+            <div class="records-section">
+                <h2 class="section-title">学习记录</h2>
+                <div class="records-list">
+                    <div class="record-card" onclick="toggleRecord(this)">
+                        <div class="record-header">
+                            <div class="record-date">
+                                <i class="fas fa-calendar-day"></i>
+                                2026年5月31日
+                            </div>
+                            <div class="record-summary">
+                                <span class="record-calories"><i class="fas fa-bolt"></i> 180 kcal</span>
+                                <span class="record-duration"><i class="fas fa-clock"></i> 45 分钟</span>
+                            </div>
+                            <div class="record-toggle">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="record-content">
+                            <div class="record-detail">
+                                <h4>学习内容</h4>
+                                <p>南拳基础招式：马步冲拳、弓步推掌、虚步亮掌</p>
+                            </div>
+                            <div class="record-detail">
+                                <h4>AI助教反馈</h4>
+                                <p>今天的动作很标准！马步稳度提升了20%，冲拳力量也有所增强。建议继续保持这个练习节奏。</p>
+                            </div>
+                            <div class="record-detail">
+                                <h4>详细动作分析</h4>
+                                <ul>
+                                    <li>马步冲拳：姿势正确，发力流畅</li>
+                                    <li>弓步推掌：重心稳定，出掌有力</li>
+                                    <li>虚步亮掌：步法轻盈，动作协调</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="record-card" onclick="toggleRecord(this)">
+                        <div class="record-header">
+                            <div class="record-date">
+                                <i class="fas fa-calendar-day"></i>
+                                2026年5月30日
+                            </div>
+                            <div class="record-summary">
+                                <span class="record-calories"><i class="fas fa-bolt"></i> 250 kcal</span>
+                                <span class="record-duration"><i class="fas fa-clock"></i> 60 分钟</span>
+                            </div>
+                            <div class="record-toggle">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="record-content">
+                            <div class="record-detail">
+                                <h4>学习内容</h4>
+                                <p>泰拳基础：直拳、扫腿、膝击</p>
+                            </div>
+                            <div class="record-detail">
+                                <h4>AI助教反馈</h4>
+                                <p>扫腿的动作很到位！注意膝盖的保护，直拳的出拳速度可以再快一点。</p>
+                            </div>
+                            <div class="record-detail">
+                                <h4>详细动作分析</h4>
+                                <ul>
+                                    <li>直拳：出拳有力，准确度较高</li>
+                                    <li>扫腿：动作流畅，力量充足</li>
+                                    <li>膝击：身体协调，冲击力强</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="record-card" onclick="toggleRecord(this)">
+                        <div class="record-header">
+                            <div class="record-date">
+                                <i class="fas fa-calendar-day"></i>
+                                2026年5月29日
+                            </div>
+                            <div class="record-summary">
+                                <span class="record-calories"><i class="fas fa-bolt"></i> 150 kcal</span>
+                                <span class="record-duration"><i class="fas fa-clock"></i> 30 分钟</span>
+                            </div>
+                            <div class="record-toggle">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="record-content">
+                            <div class="record-detail">
+                                <h4>学习内容</h4>
+                                <p>热身运动+基本功练习</p>
+                            </div>
+                            <div class="record-detail">
+                                <h4>AI助教反馈</h4>
+                                <p>今天的热身很充分，基本功练习也很认真。继续保持！</p>
+                            </div>
+                            <div class="record-detail">
+                                <h4>详细动作分析</h4>
+                                <ul>
+                                    <li>拉伸运动：动作到位，柔韧性提升</li>
+                                    <li>站桩：姿势标准，稳定性良好</li>
+                                    <li>出拳练习：节奏稳定，力量适中</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 武韵东盟. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 学习记录展开/收起
+        function toggleRecord(card) {
+            card.classList.toggle('expanded');
+        }
+        
+        // 折线图初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化Coze智能体
+            try {
+                new CozeWebSDK.WebChatClient({
+                    config: {
+                        bot_id: '7559888989395042358',
+                        show_close_button: true,
+                        show_minimize_button: true,
+                    },
+                    componentProps: {
+                        title: '桂小龙 - AI武术助教',
+                        showCloseBtn: true,
+                    },
+                    auth: {
+                        type: 'token',
+                        token: 'pat_ODgbHz7N0k89dG9JasmaO4kPxqsIOpctfeHMDk8ZcS9cVdZ8bDz7q3eHVVVAD8t6',
+                        onRefreshToken: function () {
+                            return 'pat_ODgbHz7N0k89dG9JasmaO4kPxqsIOpctfeHMDk8ZcS9cVdZ8bDz7q3eHVVVAD8t6';
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('初始化CozeWebSDK失败:', error);
+            }
+            
+            // 初始化折线图
+            const ctx = document.getElementById('weeklyChart').getContext('2d');
+            const weeklyChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['5月25日', '5月26日', '5月27日', '5月28日', '5月29日', '5月30日', '5月31日'],
+                    datasets: [
+                        {
+                            label: '卡路里消耗',
+                            data: [0, 120, 200, 280, 150, 250, 180],
+                            borderColor: '#99f6e4',
+                            backgroundColor: 'rgba(153, 246, 228, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: '学习时长(分钟)',
+                            data: [0, 30, 45, 60, 30, 60, 45],
+                            borderColor: '#0a9396',
+                            backgroundColor: 'rgba(10, 147, 150, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'white'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
